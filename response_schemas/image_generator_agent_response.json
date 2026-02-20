@@ -1,0 +1,26 @@
+{
+  "agent_name": "Image Generator Agent",
+  "agent_id": "6997b864b750be5d2dde150f",
+  "description": "Creates high-quality, professional images matching the LinkedIn post topic and content for use as compelling post visuals.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "image_description": "string",
+    "image_prompt": "string",
+    "style_notes": "string"
+  },
+  "example_response": {
+    "image_description": "sample string",
+    "image_prompt": "sample string",
+    "style_notes": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

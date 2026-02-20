@@ -1,0 +1,37 @@
+{
+  "agents": {
+    "content_orchestrator": {
+      "agent_id": "6997b856849501fb4267fa63",
+      "type": "manager",
+      "name": "Content Orchestrator",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": ["6997b835b750be5d2dde150d", "6997b8457bf9278943d95da3"]
+    },
+    "trend_research": {
+      "agent_id": "6997b835b750be5d2dde150d",
+      "type": "sub-agent",
+      "name": "Trend Research Agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro"
+    },
+    "post_writing": {
+      "agent_id": "6997b8457bf9278943d95da3",
+      "type": "sub-agent",
+      "name": "Post Writing Agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "image_generator": {
+      "agent_id": "6997b864b750be5d2dde150f",
+      "type": "independent",
+      "name": "Image Generator Agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "has_image_output": true,
+      "image_output_config": {
+        "model": "dall-e-3"
+      }
+    }
+  }
+}

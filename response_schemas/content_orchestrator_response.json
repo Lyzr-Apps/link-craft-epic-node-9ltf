@@ -1,0 +1,26 @@
+{
+  "agent_name": "Content Orchestrator",
+  "agent_id": "6997b856849501fb4267fa63",
+  "description": "Coordinates the Trend Research Agent and Post Writing Agent to produce a complete, polished LinkedIn post that combines trending insights with compelling writing.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "post_content": "string",
+    "hashtags": "string",
+    "hook_line": "string",
+    "cta_line": "string",
+    "word_count": "string",
+    "trending_angles": "string",
+    "key_statistics": "string"
+  },
+  "example_response": {
+    "post_content": "sample string",
+    "hashtags": "sample string",
+    "hook_line": "sample string",
+    "cta_line": "sample string",
+    "word_count": "sample string",
+    "trending_angles": "sample string",
+    "key_statistics": "sample string"
+  }
+}

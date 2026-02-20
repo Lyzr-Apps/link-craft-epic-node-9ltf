@@ -1,0 +1,92 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input (Topic, Tone, Length, Key Points)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "content_orchestrator",
+        "type": "Agent",
+        "label": "Content Orchestrator (Manager)",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "trend_research",
+        "type": "Agent",
+        "label": "Trend Research Agent (Sub-Agent)",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "post_writing",
+        "type": "Agent",
+        "label": "Post Writing Agent (Sub-Agent)",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "image_generator",
+        "type": "Agent",
+        "label": "Image Generator Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Final Output (Post + Image)",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "content_orchestrator" },
+      { "source": "content_orchestrator", "target": "trend_research" },
+      { "source": "content_orchestrator", "target": "post_writing" },
+      { "source": "content_orchestrator", "target": "image_generator" },
+      { "source": "image_generator", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "content_orchestrator": {
+      "agent_id": "6997b856849501fb4267fa63",
+      "name": "Content Orchestrator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "managed_agents": ["6997b835b750be5d2dde150d", "6997b8457bf9278943d95da3"]
+    },
+    "trend_research": {
+      "agent_id": "6997b835b750be5d2dde150d",
+      "name": "Trend Research Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1
+    },
+    "post_writing": {
+      "agent_id": "6997b8457bf9278943d95da3",
+      "name": "Post Writing Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95
+    },
+    "image_generator": {
+      "agent_id": "6997b864b750be5d2dde150f",
+      "name": "Image Generator Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 1,
+      "image_output_config": {
+        "model": "dall-e-3",
+        "credential_id": "lyzr_openai"
+      }
+    }
+  }
+}
